@@ -14,6 +14,10 @@ Surge → 设置 → 模块 → 从 URL 安装：
 https://raw.githubusercontent.com/ckldy/surge-modules/main/hddj-unlock/hddj-unlock.sgmodule
 ```
 
+## 前置要求
+- 模块含 `[MITM] hostname = hddj.tv, *.hddj.tv`，安装后自动加入 MITM 列表；
+- 需在 Surge → 设置 → MITM 中**信任根证书**（并完成 iOS 证书信任设置：设置 → 通用 → 关于本机 → 证书信任设置），否则 https 无法解密、脚本不生效。
+
 ## 本地安装
 1. 把 `hddj-unlock.sgmodule` 与 `hddj-unlock.js` 放入同一目录；
 2. 把模块里 `script-path` 改为本地绝对路径（或保持 GitHub URL 亦可）；
