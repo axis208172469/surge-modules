@@ -2,10 +2,17 @@
 
 基于 2026-08-08 ECC js-reverse-mcp 逆向成果编写。
 
+## ⚠️ 重要限制（2026-08-08 实测修正）
+
+**付费集（`data-ep-free="0"`，金币集 dm-ep-coin / VIP 集 dm-ep-vip）的 m3u8 端点有服务端鉴权**：
+非已购/VIP 用户请求 `/play/{id}/{ep}.m3u8` 一律返回 **404**（带任意 cookie、Referer 均无效）。
+前端解锁（本模块）只能让播放器发起请求，**无法绕过服务端权益校验**。
+
+→ 本模块实际效果：解锁**免费集**播放（SSR 锁误判时）、移除锁 UI 展示；**无法解锁付费集**，付费集需真实金币/VIP。
+
 ## 原理
 - 站点付费锁是**纯前端 UI**：播放页/详情页由 `pay.js` 调 `GET /pay/api/entitlement?resource={id}` 判断付费状态并解锁集数按钮；
-- 服务端对视频流**无任何鉴权**：`/play/{id}/{ep}.m3u8` 裸 curl（无 cookie）即返回完整播放列表，分片与 AES-128 key 均可直连下载；
-- 因此只需把 entitlement/wallet 响应改为 VIP + 全剧已购，网页播放器即可直接播放付费集。
+- 免费集 m3u8 无鉴权（裸 curl 200，AES-128 HLS 分片与 key 可直连下载）；付费集 m3u8 服务端 404 鉴权。
 
 ## 远程安装（推荐）
 Surge → 设置 → 模块 → 从 URL 安装：
@@ -24,10 +31,9 @@ https://raw.githubusercontent.com/ckldy/surge-modules/main/hddj-unlock/hddj-unlo
 3. Surge → 设置 → 模块 → 安装本地模块。
 
 ## 验证
-- 打开 https://hddj.tv 任意短剧 → 点付费集 → 应直接开始播放（无需金币/登录）；
-- Surge → 最近请求 应看到 `/pay/api/entitlement` 200 且响应 body 为 `"vip":true,"ownedAll":true`。
+- 打开 https://hddj.tv 任意短剧 → 点免费集 → 正常播放；付费集仍显示锁/无法播放（服务端 404，属正常）。
 
 ## 已知限制
-- 只解锁网页端 UI 与播放；服务端账号体系（JWT）不受影响，无需登录；
-- 站点若换主域名（同套源码），复制模块里 Script 行并替换域名即可；
-- 备用直链方案（任意下载器）：`curl -s https://hddj.tv/play/{mediaId}/{ep}.m3u8` 拿到全部分片 URL + `enc.key`，AES-128-CBC(IV=0) 解密后拼接为 mp4。
+- 付费集（金币/VIP）无法解锁：服务端 m3u8 鉴权（DB 权益判定），JWT 不可伪造（HS384 全局密钥）、权益不在 token 中；
+- 只解锁免费集 UI 与老播放页已购态展示；服务端账号体系（JWT）不受影响；
+- 站点若换主域名（同套源码），复制模块里 Script 行并替换域名即可。
