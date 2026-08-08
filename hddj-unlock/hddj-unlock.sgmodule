@@ -1,13 +1,14 @@
 #!name=黄豆短剧 hddj.tv 付费解锁
-#!desc=hddj.tv（黄豆短剧）付费集解锁：改写 /pay/api/entitlement 与 /pay/api/wallet 响应，使前端认为 VIP+全剧已购，解锁网页播放器付费锁。脚本由本模块远程引用（GitHub raw）。
+#!desc=hddj.tv（黄豆短剧）付费集解锁：①改写 /pay/api/entitlement、/pay/api/wallet 响应（VIP+全剧已购）；②改写播放页 HTML（data-ep-free="0"→"1" 移除锁 class），兼容新版 /watch/details/ 播放页。脚本远程引用（GitHub raw）。
 #!system=ios
 #!require=1.0.0
 
 [Script]
 黄豆短剧-权益解锁 = type=http-response, pattern=^https?://hddj\.tv/pay/api/(entitlement|wallet)(\?.*)?$, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/ckldy/surge-modules/main/hddj-unlock/hddj-unlock.js
+黄豆短剧-页面解锁 = type=http-response, pattern=^https?://hddj\.tv/(watch|series/details)/.*, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/ckldy/surge-modules/main/hddj-unlock/hddj-unlock.js
 
-; 如站点启用备用域名（同套源码），复制上一行并把 hddj\.tv 换成对应域名即可。
-; 脚本仅改写响应，不影响账号体系与其他 API。
+; 如站点启用备用域名（同套源码），复制上面两行并把 hddj\.tv 换成对应域名即可。
+; 脚本仅改写响应/HTML，不影响账号体系与其他 API。
 
 [MITM]
 hostname = hddj.tv, *.hddj.tv
