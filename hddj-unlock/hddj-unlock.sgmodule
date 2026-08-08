@@ -1,5 +1,5 @@
 #!name=黄豆短剧 hddj.tv 付费解锁
-#!desc=hddj.tv（黄豆短剧）付费集解锁：①改写 /pay/api/entitlement、/pay/api/wallet 响应（VIP+全剧已购）；②改写播放页 HTML（data-ep-free="0"→"1" 移除锁 class），兼容新版 /watch/details/ 播放页。脚本远程引用（GitHub raw）。
+#!desc=hddj.tv（黄豆短剧）付费集解锁：①改写 /pay/api/entitlement、/pay/api/wallet 响应（VIP+全剧已购）；②改写播放页 HTML——付费集 data-ep-src 指向 lzlukvca hls 源（同内容不鉴权）+ data-ep-free="0"→"1" 移除锁 class，兼容新版 /watch/details/ 播放页。脚本远程引用（GitHub raw）。
 #!system=ios
 #!require=1.0.0
 
