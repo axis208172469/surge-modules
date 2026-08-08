@@ -1,12 +1,12 @@
 #!name=黄豆短剧 lzlukvca 金币+会员剧集解锁
-#!desc=解锁 lzlukvca.cc 金币/会员剧集（脚本引用上游 7452323/QuantumultX 三平台统一版，Surge 环境自动走 Surge API）
+#!desc=解锁 lzlukvca.cc 金币/会员剧集（脚本引用上游 7452323/QuantumultX 三平台统一版，经 jsdelivr CDN 分发）
 #!system=ios
 #!author=7452323
 #!homepage=https://github.com/7452323/QuantumultX
 
 [Script]
-http-request ^https://lzlukvca\.cc/api/(drama/(detail|play|doBuy)|user/(info|recharge)) script-path=https://raw.githubusercontent.com/7452323/QuantumultX/main/script/pornography/lzlukvca.js, requires-body=true, binary-body-mode=true
-http-response ^https://lzlukvca\.cc/api/(drama/(detail|play|doBuy)|user/(info|recharge)) script-path=https://raw.githubusercontent.com/7452323/QuantumultX/main/script/pornography/lzlukvca.js, requires-body=true, binary-body-mode=true
+http-request ^https://lzlukvca\.cc/api/(drama/(detail|play|doBuy)|user/(info|recharge)) script-path=https://cdn.jsdelivr.net/gh/7452323/QuantumultX@main/script/pornography/lzlukvca.js, requires-body=true, binary-body-mode=true
+http-response ^https://lzlukvca\.cc/api/(drama/(detail|play|doBuy)|user/(info|recharge)) script-path=https://cdn.jsdelivr.net/gh/7452323/QuantumultX@main/script/pornography/lzlukvca.js, requires-body=true, binary-body-mode=true
 
 [MITM]
 hostname = %APPEND% lzlukvca.cc
